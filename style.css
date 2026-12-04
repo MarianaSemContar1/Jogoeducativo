@@ -85,17 +85,11 @@ h1 {
   font-weight: 700;
   font-family: inherit;
   cursor: pointer;
-  min-height: 44px; /* botão grande para celular */
+  min-height: 44px;
 }
 
 .btn:hover { border-color: var(--brand); }
-
-.btn-primary {
-  background: var(--brand);
-  border-color: var(--brand);
-  color: var(--brand-ink);
-}
-
+.btn-primary { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
 .btn.full { width: 100%; margin-top: 12px; }
 
 .hud { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
@@ -113,7 +107,6 @@ h1 {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
-
 .pill strong { color: var(--ink); }
 
 .board {
@@ -123,21 +116,29 @@ h1 {
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 18px;
-  background:
-    radial-gradient(circle at 20% 90%, #a5d6a7 0 8%, transparent 9%),
-    radial-gradient(circle at 80% 88%, #a5d6a7 0 10%, transparent 11%),
-    radial-gradient(circle at 50% 95%, #81c784 0 14%, transparent 15%),
-    linear-gradient(180deg, #dff0d0 0%, #c8e6c9 100%);
+  background: linear-gradient(180deg, #dff0d0 0%, #c8e6c9 100%);
   box-shadow: var(--shadow);
-  touch-action: none; /* evita rolar a página ao arrastar no celular */
+  touch-action: none;
 }
 
 [data-theme="dark"] .board {
-  background:
-    radial-gradient(circle at 20% 90%, #1f3d24 0 8%, transparent 9%),
-    radial-gradient(circle at 80% 88%, #1f3d24 0 10%, transparent 11%),
-    radial-gradient(circle at 50% 95%, #234d2b 0 14%, transparent 15%),
-    linear-gradient(180deg, #0f2414 0%, #0b1a10 100%);
+  background: linear-gradient(180deg, #0f2414 0%, #0b1a10 100%);
+}
+
+/* Chão (fica atrás de tudo) */
+.fundo-chao {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 20%;
+  background: linear-gradient(180deg, #8d6e4a 0%, #6b4f30 100%);
+  border-top: 3px solid #5a3f24;
+  pointer-events: none;
+}
+[data-theme="dark"] .fundo-chao {
+  background: linear-gradient(180deg, #4a3620 0%, #2e2114 100%);
+  border-top-color: #1f150c;
 }
 
 .start-hint {
@@ -153,25 +154,40 @@ h1 {
   padding: 20px;
 }
 
-/* Zonas onde se solta o nome (alvos) */
+/* ------------------ ZONAS (cada uma com o desenho da parte) ------------------ */
 .zone {
   position: absolute;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 90px;
+  height: 90px;
   border: 2px dashed var(--brand);
-  border-radius: 12px;
+  border-radius: 14px;
   background: rgb(255 255 255 / 0.55);
   color: var(--muted);
   font-size: 12px;
   font-weight: 700;
   text-align: center;
-  min-height: 44px;
-  min-width: 44px;
   padding: 4px;
 }
 
 [data-theme="dark"] .zone {
   background: rgb(255 255 255 / 0.06);
+}
+
+.zone .desenho {
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+}
+
+.zone .rotulo {
+  font-size: 11px;
+  font-weight: 800;
+  margin-top: 2px;
 }
 
 .zone.filled {
@@ -187,7 +203,7 @@ h1 {
   background: rgb(139 195 74 / 0.35);
 }
 
-/* Nomes arrastáveis */
+/* ------------------ NOMES ARRASTÁVEIS ------------------ */
 .tag {
   position: absolute;
   z-index: 5;
@@ -209,17 +225,9 @@ h1 {
 }
 
 .tag:active { cursor: grabbing; transform: scale(0.97); }
+.tag.dragging { opacity: 0.85; z-index: 10; pointer-events: none; }
+.tag.placed { visibility: hidden; }
 
-.tag.dragging {
-  opacity: 0.85;
-  z-index: 10;
-}
-
-.tag.placed {
-  visibility: hidden; /* já encaixado, não aparece mais */
-}
-
-/* Pequeno "tremor" quando erra */
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
   25% { transform: translateX(-6px); }
@@ -231,6 +239,34 @@ h1 {
 @keyframes pop {
   from { transform: scale(0.7); opacity: 0; }
   to { transform: scale(1); opacity: 1; }
+}
+
+/* ------------------ FAIXA DOS NOMES (perto da planta) ------------------ */
+.faixa-nomes {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.75);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(4px);
+  max-width: calc(100% - 16px);
+}
+
+[data-theme="dark"] .faixa-nomes {
+  background: rgb(0 0 0 / 0.45);
+}
+
+.faixa-nomes .tag {
+  position: static;
+  box-shadow: 0 4px 10px rgb(47 125 50 / 0.25);
 }
 
 .bottom {
@@ -264,15 +300,8 @@ h1 {
 }
 
 .modal-icon { font-size: 44px; }
-
 .modal h2 { margin: 8px 0 0; font-size: 22px; }
-
-.modal p {
-  margin: 8px 0 0;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.5;
-}
+.modal p { margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
 
 @media (min-width: 700px) {
   html.is-fullscreen .app,
@@ -281,136 +310,16 @@ h1 {
   html.is-standalone .board { height: min(70vh, 600px); }
 }
 
+@media (max-width: 420px) {
+  .zone { width: 78px; height: 78px; }
+  .zone .desenho { width: 50px; height: 50px; }
+  .faixa-nomes { gap: 6px; padding: 6px; }
+  .tag { padding: 8px 10px; font-size: 13px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
   }
-}
-
-/* ============================================================
-   PARTE ESPECÍFICA DO JOGO "FLORESTA DAS PLANTAS"
-   Desenha a planta com formas (solo, haste, folhas e FLOR).
-   ============================================================ */
-
-/* ---------- Desenho da planta ---------- */
-.planta-base {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-/* Solo */
-.planta-base .solo {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 18%;
-  background: linear-gradient(180deg, #8d6e4a 0%, #6b4f30 100%);
-  border-top: 3px solid #5a3f24;
-}
-[data-theme="dark"] .planta-base .solo {
-  background: linear-gradient(180deg, #4a3620 0%, #2e2114 100%);
-  border-top-color: #1f150c;
-}
-
-/* Haste */
-.planta-base .haste {
-  position: absolute;
-  left: 50%;
-  bottom: 18%;
-  width: 14px;
-  height: 42%;
-  transform: translateX(-50%);
-  background: linear-gradient(180deg, #4caf50 0%, #2e7d32 100%);
-  border-radius: 6px;
-}
-
-/* Folhas saindo da haste (duas por lado) */
-.planta-base .haste::before,
-.planta-base .haste::after {
-  content: "";
-  position: absolute;
-  width: 46px;
-  height: 26px;
-  border-radius: 50% 50% 50% 0;
-  background: linear-gradient(135deg, #66bb6a, #2e7d32);
-}
-.planta-base .haste::before {
-  left: -44px;
-  top: 30%;
-  transform: rotate(-25deg);
-}
-.planta-base .haste::after {
-  right: -44px;
-  top: 55%;
-  transform: rotate(25deg) scaleX(-1);
-}
-
-/* FLOR no topo: pétalas + miolo (feita só com formas) */
-.planta-base .copa {
-  position: absolute;
-  left: 50%;
-  top: 8%;
-  width: 180px;
-  height: 180px;
-  max-width: 46%;
-  aspect-ratio: 1 / 1;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 50% 50%,
-      #ffe082 0 22%,
-      #f9a825 23% 30%,
-      transparent 31%),
-    conic-gradient(
-      #f8bbd0 0 45deg, #f06292 45deg 90deg,
-      #f8bbd0 90deg 135deg, #f06292 135deg 180deg,
-      #f8bbd0 180deg 225deg, #f06292 225deg 270deg,
-      #f8bbd0 270deg 315deg, #f06292 315deg 360deg
-    );
-  border: 3px solid #e91e63;
-  box-shadow: 0 6px 14px rgb(233 30 99 / 0.25);
-}
-[data-theme="dark"] .planta-base .copa {
-  border-color: #ad1457;
-  box-shadow: 0 6px 14px rgb(0 0 0 / 0.4);
-}
-
-/* ---------- Faixa dos nomes ---------- */
-.faixa-nomes {
-  position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: 8px;
-  z-index: 6;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: center;
-  padding: 8px;
-  border-radius: 14px;
-  background: rgb(255 255 255 / 0.65);
-  border: 1px solid var(--line);
-  backdrop-filter: blur(4px);
-}
-[data-theme="dark"] .faixa-nomes {
-  background: rgb(0 0 0 / 0.35);
-}
-
-.faixa-nomes .tag {
-  position: static;
-  box-shadow: 0 4px 10px rgb(47 125 50 / 0.25);
-}
-
-.tag.dragging {
-  pointer-events: none;
-}
-
-@media (max-width: 420px) {
-  .planta-base .haste { width: 10px; }
-  .planta-base .copa  { width: 140px; height: 140px; }
-  .faixa-nomes { gap: 6px; padding: 6px; }
-  .tag { padding: 8px 10px; font-size: 13px; }
 }

@@ -287,3 +287,103 @@ h1 {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ============================================================
+   PARTE ESPECÍFICA DO JOGO "FLORESTA DAS PLANTAS"
+   Cole este bloco no FINAL do style.css.
+   Desenha a planta com formas geométricas (sem imagens externas)
+   e cria a faixa onde ficam os nomes arrastáveis.
+   ============================================================ */
+
+/* ---------- Desenho da planta (só formas) ---------- */
+.planta-base {
+  position: absolute;
+  inset: 0;
+  pointer-events: none; /* o jogador interage com as zonas, não com a planta */
+}
+
+/* Solo: uma faixa marrom na base */
+.planta-base .solo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 18%;
+  background: linear-gradient(180deg, #8d6e4a 0%, #6b4f30 100%);
+  border-top: 3px solid #5a3f24;
+}
+
+[data-theme="dark"] .planta-base .solo {
+  background: linear-gradient(180deg, #4a3620 0%, #2e2114 100%);
+  border-top-color: #1f150c;
+}
+
+/* Haste: um retângulo vertical no meio (o "caule" visual) */
+.planta-base .haste {
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  width: 14px;
+  height: 42%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #4caf50 0%, #2e7d32 100%);
+  border-radius: 6px;
+}
+
+/* Copa: um círculo grande no topo (as "folhas" visuais) */
+.planta-base .copa {
+  position: absolute;
+  left: 50%;
+  top: 12%;
+  width: 44%;
+  max-width: 220px;
+  aspect-ratio: 1 / 1;
+  transform: translateX(-50%);
+  background: radial-gradient(circle at 35% 30%, #a5d6a7 0 30%, #66bb6a 60%, #388e3c 100%);
+  border-radius: 50%;
+  box-shadow: inset -10px -12px 24px rgb(0 0 0 / 0.12);
+}
+
+[data-theme="dark"] .planta-base .copa {
+  background: radial-gradient(circle at 35% 30%, #2e7d32 0 30%, #1b5e20 60%, #0f3d12 100%);
+}
+
+/* ---------- Faixa onde ficam os nomes arrastáveis ---------- */
+.faixa-nomes {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.65);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(4px);
+}
+
+[data-theme="dark"] .faixa-nomes {
+  background: rgb(0 0 0 / 0.35);
+}
+
+/* Ajuste fino das etiquetas dentro da faixa */
+.faixa-nomes .tag {
+  position: static;
+  box-shadow: 0 4px 10px rgb(47 125 50 / 0.25);
+}
+
+/* Quando a etiqueta está sendo arrastada (saiu da faixa) */
+.tag.dragging {
+  pointer-events: none; /* o cursor passa através dela durante o arrasto */
+}
+
+/* Em telas pequenas, deixa a faixa mais compacta */
+@media (max-width: 420px) {
+  .planta-base .haste { width: 10px; }
+  .faixa-nomes { gap: 6px; padding: 6px; }
+  .tag { padding: 8px 10px; font-size: 13px; }
+}

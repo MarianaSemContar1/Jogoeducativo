@@ -1,103 +1,3 @@
-/* ============================================================
-   PARTE ESPECÍFICA DO JOGO "FLORESTA DAS PLANTAS"
-   Cole este bloco no FINAL do style.css.
-   Desenha a planta com formas geométricas (sem imagens externas)
-   e cria a faixa onde ficam os nomes arrastáveis.
-   ============================================================ */
-
-/* ---------- Desenho da planta (só formas) ---------- */
-.planta-base {
-  position: absolute;
-  inset: 0;
-  pointer-events: none; /* o jogador interage com as zonas, não com a planta */
-}
-
-/* Solo: uma faixa marrom na base */
-.planta-base .solo {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 18%;
-  background: linear-gradient(180deg, #8d6e4a 0%, #6b4f30 100%);
-  border-top: 3px solid #5a3f24;
-}
-
-[data-theme="dark"] .planta-base .solo {
-  background: linear-gradient(180deg, #4a3620 0%, #2e2114 100%);
-  border-top-color: #1f150c;
-}
-
-/* Haste: um retângulo vertical no meio (o "caule" visual) */
-.planta-base .haste {
-  position: absolute;
-  left: 50%;
-  bottom: 18%;
-  width: 14px;
-  height: 42%;
-  transform: translateX(-50%);
-  background: linear-gradient(180deg, #4caf50 0%, #2e7d32 100%);
-  border-radius: 6px;
-}
-
-/* Copa: um círculo grande no topo (as "folhas" visuais) */
-.planta-base .copa {
-  position: absolute;
-  left: 50%;
-  top: 12%;
-  width: 44%;
-  max-width: 220px;
-  aspect-ratio: 1 / 1;
-  transform: translateX(-50%);
-  background: radial-gradient(circle at 35% 30%, #a5d6a7 0 30%, #66bb6a 60%, #388e3c 100%);
-  border-radius: 50%;
-  box-shadow: inset -10px -12px 24px rgb(0 0 0 / 0.12);
-}
-
-[data-theme="dark"] .planta-base .copa {
-  background: radial-gradient(circle at 35% 30%, #2e7d32 0 30%, #1b5e20 60%, #0f3d12 100%);
-}
-
-/* ---------- Faixa onde ficam os nomes arrastáveis ---------- */
-.faixa-nomes {
-  position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: 8px;
-  z-index: 6;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: center;
-  padding: 8px;
-  border-radius: 14px;
-  background: rgb(255 255 255 / 0.65);
-  border: 1px solid var(--line);
-  backdrop-filter: blur(4px);
-}
-
-[data-theme="dark"] .faixa-nomes {
-  background: rgb(0 0 0 / 0.35);
-}
-
-/* Ajuste fino das etiquetas dentro da faixa */
-.faixa-nomes .tag {
-  position: static;
-  box-shadow: 0 4px 10px rgb(47 125 50 / 0.25);
-}
-
-/* Quando a etiqueta está sendo arrastada (saiu da faixa) */
-.tag.dragging {
-  pointer-events: none; /* o cursor passa através dela durante o arrasto */
-}
-
-/* Em telas pequenas, deixa a faixa mais compacta */
-@media (max-width: 420px) {
-  .planta-base .haste { width: 10px; }
-  .faixa-nomes { gap: 6px; padding: 6px; }
-  .tag { padding: 8px 10px; font-size: 13px; }
-}
-
 :root {
   --bg: #eaf5e1;
   --panel: #ffffff;
@@ -386,4 +286,131 @@ h1 {
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+/* ============================================================
+   PARTE ESPECÍFICA DO JOGO "FLORESTA DAS PLANTAS"
+   Desenha a planta com formas (solo, haste, folhas e FLOR).
+   ============================================================ */
+
+/* ---------- Desenho da planta ---------- */
+.planta-base {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Solo */
+.planta-base .solo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 18%;
+  background: linear-gradient(180deg, #8d6e4a 0%, #6b4f30 100%);
+  border-top: 3px solid #5a3f24;
+}
+[data-theme="dark"] .planta-base .solo {
+  background: linear-gradient(180deg, #4a3620 0%, #2e2114 100%);
+  border-top-color: #1f150c;
+}
+
+/* Haste */
+.planta-base .haste {
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  width: 14px;
+  height: 42%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #4caf50 0%, #2e7d32 100%);
+  border-radius: 6px;
+}
+
+/* Folhas saindo da haste (duas por lado) */
+.planta-base .haste::before,
+.planta-base .haste::after {
+  content: "";
+  position: absolute;
+  width: 46px;
+  height: 26px;
+  border-radius: 50% 50% 50% 0;
+  background: linear-gradient(135deg, #66bb6a, #2e7d32);
+}
+.planta-base .haste::before {
+  left: -44px;
+  top: 30%;
+  transform: rotate(-25deg);
+}
+.planta-base .haste::after {
+  right: -44px;
+  top: 55%;
+  transform: rotate(25deg) scaleX(-1);
+}
+
+/* FLOR no topo: pétalas + miolo (feita só com formas) */
+.planta-base .copa {
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  width: 180px;
+  height: 180px;
+  max-width: 46%;
+  aspect-ratio: 1 / 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%,
+      #ffe082 0 22%,
+      #f9a825 23% 30%,
+      transparent 31%),
+    conic-gradient(
+      #f8bbd0 0 45deg, #f06292 45deg 90deg,
+      #f8bbd0 90deg 135deg, #f06292 135deg 180deg,
+      #f8bbd0 180deg 225deg, #f06292 225deg 270deg,
+      #f8bbd0 270deg 315deg, #f06292 315deg 360deg
+    );
+  border: 3px solid #e91e63;
+  box-shadow: 0 6px 14px rgb(233 30 99 / 0.25);
+}
+[data-theme="dark"] .planta-base .copa {
+  border-color: #ad1457;
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.4);
+}
+
+/* ---------- Faixa dos nomes ---------- */
+.faixa-nomes {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.65);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(4px);
+}
+[data-theme="dark"] .faixa-nomes {
+  background: rgb(0 0 0 / 0.35);
+}
+
+.faixa-nomes .tag {
+  position: static;
+  box-shadow: 0 4px 10px rgb(47 125 50 / 0.25);
+}
+
+.tag.dragging {
+  pointer-events: none;
+}
+
+@media (max-width: 420px) {
+  .planta-base .haste { width: 10px; }
+  .planta-base .copa  { width: 140px; height: 140px; }
+  .faixa-nomes { gap: 6px; padding: 6px; }
+  .tag { padding: 8px 10px; font-size: 13px; }
 }

@@ -4,39 +4,46 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>Modelo de Jogo — Jogos VR</title>
+    <title>Floresta das Plantas</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <div class="app">
+      <!-- Cabeçalho: título e botão reiniciar -->
       <header class="top">
         <div>
-          <span class="kicker">Modelo</span>
-          <h1 id="title">Clique no Alvo</h1>
-          <p class="subtitle">Troque este jogo pelo seu. O contrato já está pronto.</p>
+          <span class="kicker">Ciências · 8º A</span>
+          <h1 id="title">Floresta das Plantas</h1>
+          <p class="subtitle">Arraste o nome de cada parte para o lugar certo na planta.</p>
         </div>
         <button id="restart" class="btn" type="button">Reiniciar</button>
       </header>
 
       <main>
+        <!-- Placar e contador de erros -->
         <div class="hud">
-          <span class="pill">Alvos: <strong id="score">0</strong>/<span id="total">10</span></span>
-          <span class="pill">Tempo: <strong id="timer">0,0s</strong></span>
+          <span class="pill">Planta: <strong id="round">1</strong>/<span id="total">8</span></span>
+          <span class="pill">Erros: <strong id="errors">0</strong></span>
         </div>
 
+        <!-- Área do jogo: a planta e os nomes para arrastar -->
         <div id="board" class="board" aria-label="Área do jogo">
-          <p id="start-hint" class="start-hint">Clique no alvo para começar</p>
+          <p id="start-hint" class="start-hint">Toque em "Começar" para iniciar</p>
         </div>
+
+        <!-- Botão começar -->
+        <button id="start" class="btn btn-primary full" type="button">Começar</button>
       </main>
 
       <footer class="bottom">
-        <p>Este é o arquivo <code>game.js</code>. Leia os comentários e adapte.</p>
+        <p>Jogo educativo de Ciências — partes da planta.</p>
       </footer>
     </div>
 
+    <!-- Tela de resultado -->
     <div id="result" class="overlay" hidden>
       <div class="modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
-        <div class="modal-icon" aria-hidden="true">🎯</div>
+        <div class="modal-icon" aria-hidden="true">🌳</div>
         <h2 id="result-title">Muito bem!</h2>
         <p id="result-text">Você concluiu o jogo.</p>
         <button id="play-again" class="btn btn-primary full" type="button">Jogar de novo</button>

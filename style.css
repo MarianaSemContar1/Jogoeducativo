@@ -125,7 +125,7 @@ h1 {
   background: linear-gradient(180deg, #0f2414 0%, #0b1a10 100%);
 }
 
-/* Chão (fica atrás de tudo) */
+/* Chão */
 .fundo-chao {
   position: absolute;
   left: 0;
@@ -154,7 +154,7 @@ h1 {
   padding: 20px;
 }
 
-/* ------------------ ZONAS (cada uma com o desenho da parte) ------------------ */
+/* ------------------ ZONAS ------------------ */
 .zone {
   position: absolute;
   display: flex;
@@ -171,6 +171,7 @@ h1 {
   font-weight: 700;
   text-align: center;
   padding: 4px;
+  overflow: hidden; /* 👈 IMPEDE O DESENHO DE VAZAR */
 }
 
 [data-theme="dark"] .zone {
@@ -180,8 +181,18 @@ h1 {
 .zone .desenho {
   width: 60px;
   height: 60px;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0; /* 👈 NÃO DEIXA ENCOLHER */
+}
+
+/* 👇 FORÇA O SVG A CABER NO ESPAÇO */
+.zone .desenho svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
 }
 
 .zone .rotulo {
@@ -241,7 +252,7 @@ h1 {
   to { transform: scale(1); opacity: 1; }
 }
 
-/* ------------------ FAIXA DOS NOMES (perto da planta) ------------------ */
+/* ------------------ FAIXA DOS NOMES ------------------ */
 .faixa-nomes {
   position: absolute;
   left: 50%;
@@ -254,14 +265,14 @@ h1 {
   justify-content: center;
   padding: 8px;
   border-radius: 14px;
-  background: rgb(255 255 255 / 0.75);
+  background: rgb(255 255 255 / 0.85);
   border: 1px solid var(--line);
   backdrop-filter: blur(4px);
   max-width: calc(100% - 16px);
 }
 
 [data-theme="dark"] .faixa-nomes {
-  background: rgb(0 0 0 / 0.45);
+  background: rgb(0 0 0 / 0.55);
 }
 
 .faixa-nomes .tag {

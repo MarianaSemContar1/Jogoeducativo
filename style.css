@@ -154,40 +154,34 @@ h1 {
   padding: 20px;
 }
 
-/* ------------------ ZONAS ------------------ */
+/* ------------------ ZONAS (desenhos soltos, sem quadrado) ------------------ */
 .zone {
   position: absolute;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 90px;
-  height: 90px;
-  border: 2px dashed var(--brand);
-  border-radius: 14px;
-  background: rgb(255 255 255 / 0.55);
+  width: 80px;
+  height: 80px;
+  border: none;           /* Remove o quadrado tracejado */
+  background: transparent; /* Remove o fundo branco */
   color: var(--muted);
   font-size: 12px;
   font-weight: 700;
   text-align: center;
-  padding: 4px;
-  overflow: hidden; /* 👈 IMPEDE O DESENHO DE VAZAR */
-}
-
-[data-theme="dark"] .zone {
-  background: rgb(255 255 255 / 0.06);
+  padding: 0;
+  overflow: visible; 
 }
 
 .zone .desenho {
-  width: 60px;
-  height: 60px;
+  width: 70px;
+  height: 70px;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0; /* 👈 NÃO DEIXA ENCOLHER */
+  flex-shrink: 0;
 }
 
-/* 👇 FORÇA O SVG A CABER NO ESPAÇO */
 .zone .desenho svg {
   width: 100%;
   height: 100%;
@@ -196,22 +190,24 @@ h1 {
 }
 
 .zone .rotulo {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
-  margin-top: 2px;
+  margin-top: -4px; /* Cola o texto mais perto do desenho */
+  background: var(--bg);
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
 }
 
 .zone.filled {
-  border-style: solid;
-  border-color: var(--correct);
-  background: rgb(22 163 74 / 0.15);
+  /* Quando acerta, o nome aparece e a cor fica verde */
   color: var(--correct);
   animation: pop 0.18s ease;
 }
 
 .zone.hover {
-  border-color: var(--accent);
-  background: rgb(139 195 74 / 0.35);
+  /* Destaque suave ao passar o nome por cima */
+  filter: drop-shadow(0 0 8px var(--accent));
 }
 
 /* ------------------ NOMES ARRASTÁVEIS ------------------ */
@@ -237,7 +233,7 @@ h1 {
 
 .tag:active { cursor: grabbing; transform: scale(0.97); }
 .tag.dragging { opacity: 0.85; z-index: 10; pointer-events: none; }
-.tag.placed { visibility: hidden; }
+.tag.placed { display: none; /* Some quando acerta */ }
 
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
@@ -252,32 +248,26 @@ h1 {
   to { transform: scale(1); opacity: 1; }
 }
 
-/* ------------------ FAIXA DOS NOMES ------------------ */
+/* ------------------ FAIXA DOS NOMES (embaixo, sem caixa branca) ------------------ */
 .faixa-nomes {
   position: absolute;
   left: 50%;
-  bottom: 8px;
+  bottom: 12px;
   transform: translateX(-50%);
   z-index: 6;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
   justify-content: center;
-  padding: 8px;
-  border-radius: 14px;
-  background: rgb(255 255 255 / 0.85);
-  border: 1px solid var(--line);
-  backdrop-filter: blur(4px);
+  padding: 0;
+  background: transparent;
+  border: none;
   max-width: calc(100% - 16px);
-}
-
-[data-theme="dark"] .faixa-nomes {
-  background: rgb(0 0 0 / 0.55);
 }
 
 .faixa-nomes .tag {
   position: static;
-  box-shadow: 0 4px 10px rgb(47 125 50 / 0.25);
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.2);
 }
 
 .bottom {
@@ -322,10 +312,10 @@ h1 {
 }
 
 @media (max-width: 420px) {
-  .zone { width: 78px; height: 78px; }
-  .zone .desenho { width: 50px; height: 50px; }
-  .faixa-nomes { gap: 6px; padding: 6px; }
-  .tag { padding: 8px 10px; font-size: 13px; }
+  .zone { width: 70px; height: 70px; }
+  .zone .desenho { width: 60px; height: 60px; }
+  .faixa-nomes { gap: 8px; }
+  .tag { padding: 8px 12px; font-size: 13px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
